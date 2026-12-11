@@ -1,9 +1,9 @@
-const juzData = require('../lib/juz.js');
+const getData = require('../lib/get-data');
 
 class JuzHandler {
   static getJuz(req, res) {
     const { juz } = req.params;
-    const data = juzData(parseInt(juz));
+    const data = getData({ input: parseInt(juz), mode: 'juz' });
 
     if (!data) {
       return res.status(404).send({
